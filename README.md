@@ -6,7 +6,7 @@ Run a creative agency in your browser, on mobile or desktop. Build your office t
 
 ## Main di sini / Play
 
-https://anasyamhrdn.github.io/agency-simulator/
+https://USERNAME-KAMU.github.io/agency-simulator/
 
 ## Cara main / How it works
 
@@ -41,4 +41,35 @@ https://anasyamhrdn.github.io/agency-simulator/
 
 **Level dan tantangan**
 - Level agensi naik dari Startup, Lokal, Regional, Nasional, Internasional, sampai Global, dengan peringkat Indonesia dan dunia.
-- Naik level butuh syarat: jumlah lantai,
+- Naik level butuh syarat: jumlah lantai, usaha sampingan, dan cabang.
+- Tingkat tantangan naik otomatis tiap 8 proyek (Santai, Normal, Sulit, Direktur), jadi makin lama makin sulit.
+
+**Lainnya**
+- Nama agensi bisa kamu isi sendiri saat memulai game baru.
+- Dua bahasa: Indonesia dan English, bisa diganti kapan saja.
+- Ukuran teks bisa diatur (Normal, Besar, Sangat besar) supaya nyaman dibaca di HP.
+- Simpan otomatis, 3 slot save game, dan kode save untuk memindahkan progres antar browser atau perangkat.
+
+## Cara menang dan kalah / Win and lose
+
+- **Menang:** capai reputasi 300 dan miliki minimal 4 cabang. Agensimu menjadi agensi terbesar dunia.
+- **Kalah:** kas minus di tiga tutup buku berturut-turut, lalu bank menutup agensimu.
+
+## Pasang di layar utama HP / Add to home screen
+
+1. Buka link game di Safari (iPhone) atau Chrome (Android).
+2. iPhone: ketuk Bagikan, lalu Tambah ke Layar Utama. Android: menu titik tiga, lalu Tambahkan ke layar utama.
+
+Game yang dibuka dari ikon layar utama punya penyimpanan terpisah dari browser. Mainkan dan simpan di satu tempat saja, atau pindahkan progres lewat kode save.
+
+## Jalankan di komputer / Run locally
+
+Unduh `index.html` lalu buka di browser. Tidak perlu instalasi atau koneksi internet.
+
+## Teknologi / Tech
+
+Satu file HTML tanpa dependensi, dengan JavaScript biasa dan SVG. Progres tersimpan di `localStorage` browser, jadi hanya ada di perangkat dan alamat web yang kamu pakai untuk bermain.
+
+## Catatan / Notes
+
+Game ini masih dalam pengembangan, jadi keseimbangan angka bisa berubah. Konsep dan alur main terinspirasi dari game tycoon kos-kosan di browser, tanpa menyalin tampilan, teks, atau gambarnya.
