@@ -6,7 +6,7 @@ Run a creative agency in your browser, on mobile or desktop. Build your office t
 
 ## Main di sini / Play
 
-https://anasyamhrdn.github.io/agency-simulator/
+https://USERNAME-KAMU.github.io/agency-simulator/
 
 ## Cara main / How it works
 
@@ -22,7 +22,7 @@ https://anasyamhrdn.github.io/agency-simulator/
 - Fasilitas kantor yang terlihat langsung di ruangan: komputer (dari monitor tabung sampai dual monitor), AC dan kursi ergonomis (dengan karpet dan tanaman), serta ruang meeting kaca di lobi.
 
 **Tim**
-- Rekrut freelancer atau karyawan tetap, lewati kandidat, atau pasang iklan lowongan untuk mendapat kandidat baru.
+- Rekrut per divisi (Kreatif, Strategi, Klien) lewat tab, sebagai freelancer atau karyawan tetap. Kamu bisa melewati kandidat atau memasang iklan lowongan untuk divisi tertentu.
 - Evaluasi tim menunjukkan skill yang tertinggal dan kandidat yang cocok menutupinya.
 - Beri cuti saat staf kelelahan, atau berhentikan staf yang tidak lagi cocok.
 
@@ -47,13 +47,36 @@ https://anasyamhrdn.github.io/agency-simulator/
 **Lainnya**
 - Nama agensi bisa kamu isi sendiri saat memulai game baru.
 - Dua bahasa: Indonesia dan English, bisa diganti kapan saja.
-- Ukuran teks bisa diatur (Normal, Besar, Sangat besar) supaya nyaman dibaca di HP.
 - Simpan otomatis, 3 slot save game, dan kode save untuk memindahkan progres antar browser atau perangkat.
+- Cloud save dengan akun Google (opsional, perlu diaktifkan dulu, lihat bagian di bawah).
 
 ## Cara menang dan kalah / Win and lose
 
 - **Menang:** capai reputasi 300 dan miliki minimal 4 cabang. Agensimu menjadi agensi terbesar dunia.
 - **Kalah:** kas minus di tiga tutup buku berturut-turut, lalu bank menutup agensimu.
+
+## Mengaktifkan Cloud Save / Enabling Cloud Save
+
+Cloud save memakai Firebase (Authentication dan Firestore). Tombolnya sudah ada di game, tapi baru berfungsi setelah kamu mengisi konfigurasi Firebase milikmu sendiri di `index.html`. Tanpa itu, game tetap berjalan normal dengan save di browser dan kode save.
+
+1. Buat proyek di https://console.firebase.google.com lalu tambahkan **Web app**. Salin objek konfigurasinya.
+2. Di `index.html`, isi `FB_CFG` di bagian atas script dengan `apiKey`, `authDomain`, `projectId`, dan `appId` dari konfigurasi itu.
+3. Di **Authentication → Sign-in method**, aktifkan **Google**.
+4. Di **Authentication → Settings → Authorized domains**, tambahkan domain tempat game dihosting, misalnya `USERNAME-KAMU.github.io`.
+5. Buat database di **Firestore Database**, lalu pasang aturan berikut agar tiap pemain hanya bisa mengakses datanya sendiri:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /saves/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
+Catatan: cloud save tidak berjalan di halaman pratinjau yang memblokir koneksi ke layanan luar. Sign-in sebaiknya dilakukan dari Safari atau Chrome, bukan dari ikon layar utama.
 
 ## Pasang di layar utama HP / Add to home screen
 
