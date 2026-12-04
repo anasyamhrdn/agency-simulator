@@ -6,7 +6,7 @@ Run a creative agency in your browser, on mobile or desktop. Build your office t
 
 ## Main di sini / Play
 
-https://USERNAME-KAMU.github.io/agency-simulator/
+https://anasyamhrdn.github.io/agency-simulator/
 
 ## Cara main / How it works
 
